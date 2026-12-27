@@ -4,10 +4,10 @@
 抽牌、让 AI 解读、保存下来，之后在聊天里，AI 会自然地接上你之前抽过的牌。
 
 > 在线体验：https://app.lzy0304.xyz （国内网络下首次加载可能较慢，建议使用 Wi-Fi）
-> 演示视频：（在这里放视频链接）
 
-![桌面](docs/01-home.png)
-
+<p>
+<img src="docs/01-home.png" width="190"> <img src="docs/02-reading.png" width="190"> <img src="docs/03-reading.png" width="190"> <img src="docs/04-heart.png" width="190"> <img src="docs/05-work.png" width="190">
+</p>
 ## 它能做什么
 
 **塔罗**
