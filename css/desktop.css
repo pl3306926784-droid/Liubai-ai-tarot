@@ -1,0 +1,248 @@
+/* =====================================================
+   desktop.css — 桌面（固定布局，4 列网格）
+   颜色只改最上面这几个变量：
+     --paper  整个手机的底色
+     --tile   组件 / 图标 / Dock 的底色（和 --paper 一样 = 没有色块）
+     --edge   组件的描边（none = 不要边线）
+   想改格子大小：改 --row-h / --gap-x / --gap-y
+   ===================================================== */
+:root {
+  /* --paper 定义在 reset.css 里 */
+  --tile: var(--paper);
+  --edge: none;
+  --pad-x: 4px;            /* 组件内容离左右边缘的距离 */
+
+  --bg-soft: #f4f4f5;      /* 其他页面还在用，先保留 */
+  --bg-card: #ffffff;
+  --text-main: #111111;
+  --text-sub: #666666;
+  --radius-card: 28px;
+  --radius-tile: 18px;
+  --radius-pill: 16px;
+
+  --row-h: 84px;           /* 每一行的高度 */
+  --gap-x: 12px;           /* 列间距 */
+  --gap-y: 8px;            /* 行间距 */
+}
+
+/* 强制底色（盖过壁纸） */
+.screen {
+  background: var(--paper) !important;
+  background-image: none !important;
+}
+.ico { width: 30px; height: 30px; }
+
+/* ---------- 桌面网格 ---------- */
+.desktop {
+  width: 100%;
+  padding: 0 20px;
+  margin-top: 60px;
+}
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: var(--row-h);
+  gap: var(--gap-y) var(--gap-x);
+  position: relative;
+}
+.home-grid > [data-id] {
+  min-width: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* ---------- 固定位置（列 / 行）。以后加新应用：在这里给它一个格子 ---------- */
+.home-grid > [data-id="widget-daily"]  { grid-column: 1 / span 4; grid-row: 1; }
+.home-grid > [data-id="widget-recent"] { grid-column: 1 / span 4; grid-row: 2 / span 2; }
+.home-grid > [data-id="widget-card"]   { grid-column: 1 / span 2; grid-row: 4 / span 2; }
+.home-grid > [data-id="app-tarot"]     { grid-column: 3; grid-row: 4; }
+.home-grid > [data-id="app-letter"]    { grid-column: 4; grid-row: 4; }
+
+/* ---------- 应用图标 ---------- */
+.app-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+.app-item:active .app-icon {
+  transform: scale(0.9);
+  opacity: 0.8;
+}
+.app-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-tile);
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-main);
+  background: var(--tile);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.app-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+/* ---------- 底部 Dock ---------- */
+.dock {
+  position: absolute;
+  bottom: 25px;
+  left: 20px;
+  right: 20px;
+  height: 90px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  border-radius: 34px;
+  background: var(--tile);
+  z-index: 5;
+}
+.dock-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-tile);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-main);
+  cursor: pointer;
+  background: var(--tile);
+  transition: transform 0.2s ease;
+}
+.dock-icon:active { transform: scale(0.9); }
+
+.home-bar {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 130px;
+  height: 6px;
+  background: #111111;
+  opacity: 0.85;
+  border-radius: 10px;
+  z-index: 100;
+}
+
+/* =====================================================
+   桌面组件：每日指引 / 最近一次解读 / 今日一张牌
+   （内容由 js/homeWidgets.js 生成）
+   ===================================================== */
+@font-face {
+  font-family: 'DayLine';
+  src: url('../fonts/dayline.woff') format('woff');
+  font-display: swap;
+}
+.daily-widget, .recent-widget, .card-widget {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---- 每日指引 ---- */
+.daily-widget { display: flex; align-items: center; padding: 0 var(--pad-x); }
+.daily-widget .hw-body { width: 100%; }
+.dy-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: #9a9a9f;
+  margin-bottom: 6px;
+}
+.dy-line {
+  font-family: 'DayLine', 'Songti SC', 'STSong', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--text-main);
+}
+
+/* ---- 最近一次解读 ---- */
+.recent-widget {
+  background: var(--tile);
+  border: var(--edge);
+  border-radius: var(--radius-card);
+  padding: 16px var(--pad-x);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+.recent-widget:active { transform: scale(0.98); }
+.recent-widget .hw-body { display: flex; flex-direction: column; height: 100%; }
+.rc-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  color: #8a8a8f;
+  letter-spacing: 0.04em;
+}
+.rc-q {
+  margin-top: 6px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rc-cards { display: flex; align-items: center; gap: 7px; margin-top: 8px; }
+.rc-cards img {
+  height: 46px;
+  width: auto;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+.rc-cards img.rev { transform: rotate(180deg); }
+.rc-more { font-size: 12px; color: #8a8a8f; }
+.rc-sum {
+  margin-top: auto;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #333;
+  border-left: 3px solid #111;
+  padding-left: 9px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.rc-empty {
+  margin: auto;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #9a9a9f;
+}
+
+/* ---- 今日一张牌 ---- */
+.card-widget {
+  background: var(--tile);
+  border: var(--edge);
+  border-radius: var(--radius-card);
+  padding: 14px var(--pad-x);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+.card-widget:active { transform: scale(0.97); }
+.card-widget .hw-body { display: flex; flex-direction: column; height: 100%; }
+.cd-tag { font-size: 11px; font-weight: 600; color: #8a8a8f; letter-spacing: 0.04em; }
+.cd-row { flex: 1; min-height: 0; display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.cd-img {
+  height: 100%;
+  max-height: 108px;
+  width: auto;
+  border-radius: 5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+.cd-nm { font-size: 15px; font-weight: 700; color: var(--text-main); white-space: nowrap; }
+.cd-kw { margin-top: 5px; font-size: 12px; line-height: 1.6; color: #6b6b70; }

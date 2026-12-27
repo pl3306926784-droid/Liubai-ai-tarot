@@ -1,0 +1,58 @@
+:root {
+    /* ===== 全站主题色：想换颜色，只改这里 ===== */
+    --paper: #f7f4ec;        /* 页面底色（纸张白） */
+    --fill: var(--paper);    /* 输入框、按钮、卡片的底色：和背景同色，只靠细线区分 */
+    --fill-press: #e6e1d4;   /* 按下去时的颜色 */
+    --line: #e4dfd2;         /* 分割线、细边框 */
+    --line-strong: #d3cdbd;  /* 稍深的线 */
+
+    /* 定义一个名叫 --app-font 的全局字体变量，默认是可爱的圆体 */
+    --app-font: "Nunito", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+    /* 让所有元素都使用这个变量 */
+    font-family: var(--app-font); 
+    user-select: none; 
+    -webkit-tap-highlight-color: transparent; 
+}
+
+body { background-color: #e9e5da; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+.phone-case { width: 375px; height: 812px; background: var(--paper); border-radius: 50px; padding: 12px; box-shadow: 0 30px 60px rgba(60, 50, 30, 0.18), inset 0 0 0 4px var(--line); position: relative; }
+.screen { width: 100%; height: 100%; background: var(--paper); background-size: cover; background-position: center; border-radius: 38px; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; transition: background-image 0.4s ease; }
+.hidden-input { display: none; }
+/* ===== 统一：块和背景同色，只用一圈细线分隔（不要单独的色块） ===== */
+:root .settings-list,
+:root .tr-input, :root .ai-input, :root .ch-input, :root .ch-set input, :root .ch-set textarea,
+:root .tr-text, :root .th-item, :root .ch-msg.ai,
+:root .ai-btn:not(.primary), :root .ch-btn:not(.main), :root .shuffle-btn,
+:root .back-btn, :root .ai-back, :root .tr-back, :root .ch-more, :root .ch-plus,
+:root .th-close, :root .ai-refresh, :root .tr-save.off, :root .tr-save.done {
+    border: 1px solid var(--line);
+}
+:root .settings-item:last-child { border-bottom: none; }
+
+/* ===== 真手机上：去掉手机外框，铺满屏幕，并收紧顶部/底部留白 ===== */
+@media (max-width: 500px) {
+    html, body { margin: 0; background: var(--paper); }
+    body { display: block; min-height: 100vh; min-height: 100dvh; }
+    html, body { overflow: hidden; overscroll-behavior: none; }
+    /* 跟随「可见区域」：弹出键盘时，页面会缩到键盘上方，标题栏不会被顶出屏幕（--vvh/--vvt 由 homeWidgets.js 里的小脚本设置） */
+    .phone-case { position: fixed; top: var(--vvt, 0px); left: 0; width: 100%; height: 100vh; height: 100dvh; height: var(--vvh, 100dvh); padding: 0; border-radius: 0; box-shadow: none; background: var(--paper); }
+    .screen { border-radius: 0; }
+    .home-bar { display: none; }
+
+    /* 电脑上给假刘海留的空白，真手机不需要 */
+    :root .desktop { margin-top: calc(env(safe-area-inset-top, 0px) + 24px); }
+    :root .dock { bottom: calc(env(safe-area-inset-bottom, 0px) + 0px); height: 72px; }
+    /* 输入框字号 ≥16px，iOS 点进去就不会自动放大页面 */
+    :root .ch-input, :root .tr-input, :root .ai-input { font-size: 16px; }
+    :root .nav-bar, :root .tr-nav { margin-top: calc(env(safe-area-inset-top, 0px) + 6px); }
+    :root .ai-nav { margin-top: calc(env(safe-area-inset-top, 0px) + 4px); }
+    :root .ch-nav { padding-top: calc(env(safe-area-inset-top, 0px) + 12px); }
+    :root .ch-menu { top: calc(env(safe-area-inset-top, 0px) + 52px); }
+    :root .ch-set, :root .th-panel { padding-top: calc(env(safe-area-inset-top, 0px) + 20px); }
+}
